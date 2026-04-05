@@ -1,0 +1,28 @@
+<!-- Recursive comment template -->
+<div class="comment" style="margin-left: {{ depth|default:0 }}px; {% if depth %}border-left: 2px solid #ddd; padding-left: 10px;{% endif %} padding-top: 10px;">
+    <p>{{ comment.content }}</p>
+    <small>By {{ comment.author }} on {{ comment.created_at|date:"F j, Y, H:i" }}</small>
+    
+    {% if user == comment.author or user.is_staff %}
+        <a href="{% url 'comment-update' comment.pk %}">Edit</a>
+        <a href="{% url 'comment-delete' comment.pk %}">Delete</a>
+    {% endif %}
+    
+    <a href="#" onclick="showReplyForm({{ comment.pk }}); return false;">Reply</a>
+
+    <!-- Reply Form (initially hidden) -->
+    <div id="reply-form-{{ comment.pk }}" style="display:none; margin-left: 20px; margin-top: 10px;">
+        <h5>Reply to {{ comment.author }}</h5>
+        <form method="post" action="{% url 'post-detail' object.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="parent_id" value="{{ comment.pk }}">
+            <textarea name="content" placeholder="Write your reply..." required></textarea>
+            <button type="submit">Post Reply</button>
+        </form>
+    </div>
+
+    <!-- Nested Replies (recursively render) -->
+    {% for reply in comment.replies.all %}
+        {% include "blog/comment_tree.html" with comment=reply depth=depth|default:0|add:20 %}
+    {% endfor %}
+</div>

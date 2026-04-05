@@ -1,0 +1,28 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <h2>Edit Profile of {{user.username}} User </h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <fieldset>
+            <legend>Account Info</legend>
+            {{ user_form.as_p }}
+        </fieldset>
+
+        <fieldset>
+            <legend>Profile Info</legend>
+            {{ profile_form.as_p }}
+        </fieldset>
+
+        <button type="submit">Save Changes</button>
+    </form>
+</body>
+</html>
+

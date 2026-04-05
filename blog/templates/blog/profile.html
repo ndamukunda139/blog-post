@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <h2>{{ user.username|capfirst }}'s Profile</h2>
+
+    <p><strong>First Name:</strong> {{ user.first_name }}</p>
+    <p><strong>Last Name:</strong> {{ user.last_name }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Joined:</strong> {{ user.date_joined|date:"F j, Y" }}</p>
+
+    <hr>
+
+    <p><strong>Bio:</strong> {{ profile.bio }}</p>
+
+    {% if profile.avatar %}
+        <img src="{{ profile.avatar.url }}" alt="Avatar" width="150">
+    {% else %}
+        <p>No avatar uploaded.</p>
+    {% endif %}
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</body>
+</html>

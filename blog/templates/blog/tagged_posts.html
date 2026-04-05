@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Posts tagged with "{{ tag.name }}"</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h2>Posts tagged with "{{ tag.name }}"</h2>
+    
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+    
+    {% if posts %}
+        {% for post in posts %}
+            <div class="post-snippet" style="border: 1px solid #ddd; padding: 15px; margin: 15px 0; border-radius: 5px;">
+                <h3><a href="{% url 'post-detail' post.pk %}">{{ post.title }}</a></h3>
+                <p>{{ post.content|truncatewords:30 }}</p>
+                <p><small>By {{ post.author }} on {{ post.published_date|date:"F j, Y" }}</small></p>
+                
+                <!-- Tags in post list -->
+                {% if post.tags.all %}
+                    <p style="margin-top: 10px;">
+                        <strong>Tags:</strong>
+                        {% for post_tag in post.tags.all %}
+                            <a href="{% url 'tagged-posts' post_tag.pk %}" style="display: inline-block; margin-right: 5px; padding: 3px 8px; background-color: #e3f2fd; border-radius: 3px; font-size: 0.9em; color: #1976d2; text-decoration: none;">{{ post_tag.name }}</a>
+                        {% endfor %}
+                    </p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No posts found with this tag.</p>
+    {% endif %}
+    
+    <a href="{% url 'post-list' %}">Back to all posts</a>
+</body>
+</html>
